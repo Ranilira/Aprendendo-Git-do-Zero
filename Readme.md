@@ -22,18 +22,44 @@ Além da snapshots, o GIt oferece as #branches# para trabalhar de uma maneira fl
 
 ## Configurações globais
 
+APós o git instalado, é necessário realizarmos duas configurações globais para realizarmos os commit.
+
+- git config --global user.name "Your Name"
+- git config --global user.email "Your e-mail"
+
+## Criar um projeto
+
 Agora, vamos criar um projeto para iniciar no github.
 Estou usando o CachyOS que já vem com o git instalado, caso você esteja usando Windows ou algum outro Sistema Operacional, (instale o git para o seu Sistema.)[https://git-scm.com/install] 
 
 - Criar uma pasta no CachyOS, git-course.
-- Acessar a pasta que foi criada.
-- Abrir o seu emulador de terminal 
+mkdir hello
+cd hello
+nvim Readme.md
 
-Se é a primeira vez que você instala o git e não configurou, é necessário executar os comandos globais para trabalharmos com o git em nosso projeto.
+Agora que temos um diretório com um arquivo criado, vamos criar um repositório git no diretório. necessário executar o comando git init no emulador de terminal
 
-  -git --g
+git init
 
-Arquivo da aula de Github para iniciantes
+O comando #git init# criar um diretório .git dentro do seu diretório atual, cada commit criado é salvo dentro do arquivo index desse diretório, caso tenha curiosidade explore o diretório do .git.
+
+## Verificar o status
+
+Agora que temos um repositório git configurado, vamos verificar o status do repositório
+git status
+O comando status reporta que tem o arquivo Readme.md para realizar o commit com o status #Modified#, isso quer dizer que o arquivo criado ainda não foi commitado.
+
+## Adicionar o arquivo\mudanças no projeto
+
+Após um arquivo ser criado e\ou modificado, é necessário sempre verificar o status e adicionar o arquivo no git para salvar as mudanças, isso faz com que o arquivo entre no status #Stagged#.
+Sempre que um arquivo é modificado, o git reconhece que o arquivo foi modificado e informa que não foi notificado para o git.
+
+git add REadme.md 
+git add. 
+git status 
+
+As mudanças no arquivo REadme.md são staged. Isso quer dizer que o git agora sabe sobre as mudanças, mas ainda não foi permanentemente gravado no repositório ainda, pois não commitamos.
+
 
 Saiba mais em [ranilira.com.br][https://ranilira.com.br]
 
