@@ -64,6 +64,8 @@ git status
 As mudanças no arquivo REadme.md são staged. Isso quer dizer que o git agora sabe sobre as mudanças, mas ainda não foi permanentemente gravado no repositório ainda, pois não commitamos.
 
 
+Testando o fetch
+
 Saiba mais em [ranilira.com.br][https://ranilira.com.br]
 
 
