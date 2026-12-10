@@ -1,71 +1,108 @@
-# Github
+# 🐙 Git e GitHub
 
-O git é uma ferramenta para apoiar o versionamento para projetos de software, permitindo realizar snapshots ("fotos") cada vez que ocorre uma mudanças, essas snapshots
-são chamadas de Git commit.
+O **Git** é uma ferramenta de versionamento para projetos de software. Ele permite tirar *snapshots* ("fotos") do projeto sempre que ocorre uma mudança. Essas snapshots são chamadas de **commits**.
 
-- Por que usar o Git?
+---
 
-Controle de versão é importante, sem o controle de versão, tem riscos de perca de trabalho, imagine: numa empresa de software onde foi realizado uma nova versão do software e na hora de salvar e subir para produção, essa versão nova deu algum erro, como resolvemos isso sem controle de versionamento de uma forma rápida e eficiente? 
-Fazer uma cópia do software e realizar as mudanças na cópia em vez da produção, mas uma cópia pode ser muito pesada e trabalhosa, ter que realizar uma cópia de um banco de dados enorme, isso não é muito prático.
+## 📑 Sumário
 
-O git permite realizar as snapshots do estado atual do projeto que está em produção, essa snapshot é salva e pode ser commitada para ser salva e caso dê algum erro nas mudanças, a versão salva pode ser restaurada.
-Além da snapshots, o GIt oferece as #branches# para trabalhar de uma maneira flexivel e colaborativa, usando branches, vários desenvolvedores podem fazer mudanças mais seguras e trablahar no mesmo projeto de lugares diferente do mundo.
+- [🤔 Por que usar o Git?](#-por-que-usar-o-git)
+- [📂 Status de um arquivo](#-status-de-um-arquivo)
+- [⚙️ Configurações globais](#️-configurações-globais)
+- [🆕 Criar um projeto](#-criar-um-projeto)
+- [🔍 Verificar o status](#-verificar-o-status)
+- [➕ Adicionar arquivos/mudanças ao projeto](#-adicionar-arquivosmudanças-ao-projeto)
 
+---
 
-##Status de um Arquivo
+## 🤔 Por que usar o Git?
 
-Para entender melhor o git, precisamos lembrar que o git possui 4 estados que os arquivos podem estar: 
+O controle de versão é importante: sem ele, há risco de perda de trabalho. Imagine uma empresa de software que lançou uma nova versão do sistema e, na hora de subir para produção, essa nova versão apresentou um erro. Como resolver isso de forma rápida e eficiente sem controle de versão?
 
-- Untreacked que um arquivo foi criado em um repositório e não foi adicionado no git.
-- Unmodified que um arquivo foi adicionado no repositório e não foi staged.
-- Modified que um arquivo foi editado\modificado e não foi staged.
-- Staged que um arquivo foi marcado para ser commitado no proximo snapshot (commit).
-  - Commited significa que o arquivo modificado foi salvo localmente no repositório (diretório .git).
+Uma alternativa seria fazer uma cópia do software e realizar as mudanças na cópia em vez de na produção. Porém, uma cópia pode ser muito pesada e trabalhosa — imagine ter que copiar um banco de dados enorme. Isso não é nada prático.
 
+O Git permite tirar snapshots do estado atual do projeto que está em produção. Cada snapshot é salva por meio de um commit e, caso dê algum erro nas mudanças, a versão salva pode ser restaurada.
 
-## Configurações globais
+Além das snapshots, o Git oferece as **branches** para trabalhar de maneira flexível e colaborativa. Usando branches, vários desenvolvedores podem fazer mudanças com mais segurança e trabalhar no mesmo projeto de diferentes lugares do mundo.
 
-APós o git instalado, é necessário realizarmos duas configurações globais para realizarmos os commit.
+---
 
-- git config --global user.name "Your Name"
-- git config --global user.email "Your e-mail"
+## 📂 Status de um arquivo
 
-## Criar um projeto
+Para entender melhor o Git, precisamos saber em quais estados um arquivo pode estar:
 
-Agora, vamos criar um projeto para iniciar no github.
-Estou usando o CachyOS que já vem com o git instalado, caso você esteja usando Windows ou algum outro Sistema Operacional, (instale o git para o seu Sistema.)[https://git-scm.com/install] 
+| Estado | Descrição |
+|---|---|
+| 🆕 **Untracked** | O arquivo foi criado no repositório, mas ainda não foi adicionado ao Git. |
+| ✅ **Unmodified** | O arquivo já é rastreado pelo Git e não sofreu alterações desde o último commit. |
+| ✏️ **Modified** | O arquivo foi editado/modificado, mas ainda não foi adicionado ao *stage*. |
+| 📦 **Staged** | O arquivo foi marcado para ser incluído no próximo snapshot (commit). |
 
-- Criar uma pasta no CachyOS, git-course.
+> 💾 **Committed:** significa que o arquivo modificado foi salvo localmente no repositório (diretório `.git`).
+
+---
+
+## ⚙️ Configurações globais
+
+Após instalar o Git, é necessário realizar duas configurações globais para conseguirmos fazer commits:
+
+```bash
+git config --global user.name "Seu Nome"
+git config --global user.email "seu-email@exemplo.com"
+```
+
+---
+
+## 🆕 Criar um projeto
+
+Agora, vamos criar um projeto para iniciar no GitHub.
+
+> 💡 Estou usando o **CachyOS**, que já vem com o Git instalado. Caso você esteja usando Windows ou outro sistema operacional, [instale o Git para o seu sistema](https://git-scm.com/install).
+
+Crie uma pasta para o projeto, entre nela e crie um arquivo `Readme.md`:
+
+```bash
 mkdir hello
 cd hello
 nvim Readme.md
+```
 
-Agora que temos um diretório com um arquivo criado, vamos criar um repositório git no diretório. necessário executar o comando git init no emulador de terminal
+Agora que temos um diretório com um arquivo criado, vamos criar um repositório Git nele. Para isso, execute o comando abaixo no emulador de terminal:
 
+```bash
 git init
+```
 
-O comando **git init** criar um diretório .git dentro do seu diretório atual, cada commit criado é salvo dentro do arquivo index desse diretório, caso tenha curiosidade explore o diretório do .git.
+O comando `git init` cria um diretório `.git` dentro do seu diretório atual. É nele que o Git guarda os commits e todo o histórico do projeto. Se tiver curiosidade, explore o conteúdo do diretório `.git`.
 
-## Verificar o status
+---
 
-Agora que temos um repositório git configurado, vamos verificar o status do repositório
+## 🔍 Verificar o status
+
+Com o repositório Git configurado, vamos verificar o seu status:
+
+```bash
 git status
-O comando status reporta que tem o arquivo Readme.md para realizar o commit com o status #Modified#, isso quer dizer que o arquivo criado ainda não foi commitado.
+```
 
-## Adicionar o arquivo\mudanças no projeto
+O comando `git status` informa que existe o arquivo `Readme.md` com o status **Untracked**, ou seja, o arquivo criado ainda não foi adicionado ao Git nem commitado.
 
-Após um arquivo ser criado e\ou modificado, é necessário sempre verificar o status e adicionar o arquivo no git para salvar as mudanças, isso faz com que o arquivo entre no status #Stagged#.
-Sempre que um arquivo é modificado, o git reconhece que o arquivo foi modificado e informa que não foi notificado para o git.
+---
 
-git add REadme.md 
-git add. 
-git status 
+## ➕ Adicionar arquivos/mudanças ao projeto
 
-As mudanças no arquivo REadme.md são staged. Isso quer dizer que o git agora sabe sobre as mudanças, mas ainda não foi permanentemente gravado no repositório ainda, pois não commitamos.
+Após um arquivo ser criado e/ou modificado, é necessário verificar o status e adicionar o arquivo ao Git para salvar as mudanças. Isso faz com que o arquivo passe para o status **Staged**.
 
+Sempre que um arquivo é modificado, o Git reconhece a alteração e informa que ela ainda não foi adicionada ao *stage*.
 
-Testando o fetch
+```bash
+git add Readme.md   # adiciona um arquivo específico
+git add .           # adiciona todos os arquivos modificados
+git status          # verifica o status
+```
 
-Saiba mais em [ranilira.com.br][https://ranilira.com.br]
+As mudanças no arquivo `Readme.md` agora estão *staged*. Isso quer dizer que o Git já sabe sobre elas, mas elas ainda não foram gravadas permanentemente no repositório, pois ainda não fizemos o commit.
 
+---
 
+🔗 Saiba mais em [ranilira.com.br](https://ranilira.com.br)
