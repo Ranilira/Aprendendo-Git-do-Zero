@@ -14,10 +14,13 @@ Além da snapshots, o GIt oferece as #branches# para trabalhar de uma maneira fl
 
 ##Status de um Arquivo
 
-- Untreacked
-- Unmodified
-- Modified
-- Stagged 
+Para entender melhor o git, precisamos lembrar que o git possui 4 estados que os arquivos podem estar: 
+
+- Untreacked que um arquivo foi criado em um repositório e não foi adicionado no git.
+- Unmodified que um arquivo foi adicionado no repositório e não foi staged.
+- Modified que um arquivo foi editado\modificado e não foi staged.
+- Staged que um arquivo foi marcado para ser commitado no proximo snapshot (commit).
+  - Commited significa que o arquivo modificado foi salvo localmente no repositório (diretório .git).
 
 
 ## Configurações globais
@@ -41,7 +44,7 @@ Agora que temos um diretório com um arquivo criado, vamos criar um repositório
 
 git init
 
-O comando #git init# criar um diretório .git dentro do seu diretório atual, cada commit criado é salvo dentro do arquivo index desse diretório, caso tenha curiosidade explore o diretório do .git.
+O comando **git init** criar um diretório .git dentro do seu diretório atual, cada commit criado é salvo dentro do arquivo index desse diretório, caso tenha curiosidade explore o diretório do .git.
 
 ## Verificar o status
 
